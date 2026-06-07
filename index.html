@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashi Math Online Classes</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f7f4ef;margin:0;padding:20px}
+.container{max-width:600px;margin:auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+h1{text-align:center;color:#8B4513}
+label{display:block;margin-top:12px}
+input,select,button{width:100%;padding:12px;margin-top:6px}
+button{background:#8B4513;color:#fff;border:none;border-radius:6px;cursor:pointer}
+#success{display:none;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Kashi Math Online Classes</h1>
+
+<form id="form">
+<label>Name</label>
+<input required type="text">
+
+<label>Phone Number</label>
+<input required type="tel">
+
+<label>City</label>
+<input required type="text">
+
+<label>Select Class</label>
+<select id="classSelect" required>
+<option value="">Choose a Class</option>
+<option value="gita">Bhagavad Gita Class</option>
+<option value="sahasranama">Vishnu Sahasranama Class</option>
+<option value="sanskrit">Sanskrit Class</option>
+<option value="madhwa">Madhwa Siddhanta Class</option>
+</select>
+
+<button type="submit">Register</button>
+</form>
+
+<div id="success">
+<h2>Registration Successful</h2>
+<p>Click below to join your class WhatsApp group.</p>
+<a id="joinLink" target="_blank">Join WhatsApp Group</a>
+</div>
+</div>
+
+<script>
+const links = {
+gita:"https://chat.whatsapp.com/YOUR_GITA_GROUP",
+sahasranama:"https://chat.whatsapp.com/YOUR_SAHASRANAMA_GROUP",
+sanskrit:"https://chat.whatsapp.com/YOUR_SANSKRIT_GROUP",
+madhwa:"https://chat.whatsapp.com/YOUR_MADHWA_GROUP"
+};
+
+document.getElementById("form").addEventListener("submit", function(e){
+e.preventDefault();
+const cls=document.getElementById("classSelect").value;
+document.getElementById("joinLink").href=links[cls]||"#";
+document.getElementById("form").style.display="none";
+document.getElementById("success").style.display="block";
+});
+</script>
+</body>
+</html>
